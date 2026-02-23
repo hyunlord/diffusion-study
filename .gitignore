@@ -1,0 +1,30 @@
+# Data & outputs (용량 큰 파일)
+data/
+**/data/raw/
+**/data/clips/
+**/data/filtered/
+**/data/dog-example/
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Env
+.env
+
+# wandb
+wandb/
+
+# uv
+.python-version
+
+# omc
+.omc

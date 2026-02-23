@@ -1,0 +1,28 @@
+[project]
+name = "diffusion-study"
+version = "0.1.0"
+description = "강아지 도메인 특화 Video Generation — Diffusion 기초부터 구현"
+requires-python = ">=3.12"
+dependencies = [
+    # torch는 nightly cu130으로 pip 설치 (aarch64 Blackwell sm_121 지원)
+    # uv pip install "torch==2.12.0.dev20260222+cu130" --index-url https://download.pytorch.org/whl/nightly/cu130
+    "numpy>=2.0",
+    "diffusers>=0.36.0",
+    "transformers>=5.0",
+    "accelerate>=1.0",
+    "peft>=0.15",
+    "wandb>=0.25",
+    "matplotlib>=3.9",
+    "tqdm>=4.0",
+    "pillow>=10.0",
+    "ipykernel>=7.2.0",
+]
+
+[tool.uv.sources]
+# torch는 nightly cu130 index에서 수동 설치 필요
+# uv pip install "torch==2.12.0.dev20260222+cu130" \
+#   --index-url https://download.pytorch.org/whl/nightly/cu130
+
+[tool.uv]
+# ARM64 aarch64 + CUDA 13.0 (GB10 Blackwell sm_121)
+# PyTorch nightly cu130이 현재 유일하게 sm_121 지원
