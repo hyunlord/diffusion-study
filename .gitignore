@@ -28,3 +28,9 @@ wandb/
 
 # omc
 .omc
+
+# nohup
+nohup.out
+
+# yolo
+yolov8n.pt
