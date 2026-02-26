@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "강아지 도메인 특화 Video Generation — Diffusion 기초부터 구현"
 requires-python = ">=3.12,<3.14"
 dependencies = [
+    "torch>=2.12.0.dev",
+    "torchvision>=0.26.0.dev",
     "numpy>=2.0",
     "diffusers>=0.36.0",
     "transformers>=5.0",
@@ -20,16 +22,26 @@ dependencies = [
     "ultralytics>=8.4.14",
     "jupyterlab>=4.5.5",
     "bitsandbytes>=0.46.1",
+    "sentencepiece>=0.2.1",
+    "tiktoken>=0.12.0",
 ]
 
 [tool.uv]
 # ARM64 aarch64 + CUDA 13.0 (GB10 Blackwell sm_121)
-#
-# ⚠️  torch/triton은 nightly git hash 버전 때문에 uv resolver 대상 제외.
-#     uv sync 후 반드시 아래 명령 실행:
-#
-#   bash scripts/install-torch.sh
-#
-# 또는 직접:
-#   uv pip install "torch==2.12.0.dev20260222+cu130" \
-#     --index-url https://download.pytorch.org/whl/nightly/cu130
+# torch nightly는 triton git-hash 버전 때문에 override 필요
+override-dependencies = [
+    # triton의 git-hash local version을 uv resolver가 못 찾는 문제 우회
+    "triton>=3.0.0 ; sys_platform == 'linux'",
+    # nvshmem uv sync 시 다운그레이드 방지
+    "nvidia-nvshmem-cu13==3.5.19",
+]
+
+[[tool.uv.index]]
+name = "pytorch-nightly-cu130"
+url = "https://download.pytorch.org/whl/nightly/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-nightly-cu130" }
+torchvision = { index = "pytorch-nightly-cu130" }
+triton = { index = "pytorch-nightly-cu130" }
